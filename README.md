@@ -32,7 +32,7 @@ The intended final command interface is `/mnac`, `/alerts`, `/sus <player>`, `/m
 
 ## Moderation
 
-The independent AntiCheat must **not require MineNightAllInOne**. The build stage leaves automatic bans disabled. The eventual adapter can use a configurable console command (for example `ban %player% cheating 7d`) when the relevant moderation plugin is installed. This must be controlled by configuration and tested; it must not assume that `minenightallinone:ban` exists.
+The independent AntiCheat must **not require MineNightAllInOne**. The patched engine leaves native punishment dispatch disabled. With the matching MineNightAllInOne installed, selected checks can trigger its central configured sanctions. See INTEGRATION.md and config/grim/punishments.yml. Test on staging before production.
 
 ## False positives and deployment
 

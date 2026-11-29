@@ -4,14 +4,6 @@ The pinned Grim and TotemGuard engines are still distributed as separate JARs. B
 
 Install both updated engines and the updated MineNightAllInOne together on a staging server. Enable /staffmode (alias /sfmode) with minenight.staff.mode. The core combines repeated alerts by engine, UUID and check; a bounded queue protects against chat overload. Standard native flag punishment dispatch is routed away from the original engines. TotemGuard native punishment commands are disabled by default; do not enable the native-punishments JVM property while using central punishment policy. Engine-native packet mitigation is not changed.
 
-Configure MineNightAllInOne/moderation/config.yml:
-```yaml
-anticheat:
-  automatic-bans: false
-  allowed-checks: []
-  thresholds: {}
-```
-
-After staging has verified a non-experimental check, add its exact engine:check stable key to allowed-checks and set an appropriate per-check threshold below thresholds.<engine>.<check>. The core requires a native VL threshold and repeated distinct one-second windows in a 120-second observation period. No check is enabled for automatic sanctions by default. Existing active bans are not replaced by automatic sanctions.
+Configure MineNightAllInOne/moderation/config.yml. The current core default policy enables TotemGuard AutoTotemA, InventoryA and InventoryB (4 VL, four distinct windows), Grim reach (10 VL, four distinct windows), and Grim hitboxes (15 VL, five distinct windows). Staff, experimental and heuristic checks remain exempt. The configured cheating duration defaults to 7d. Disable automatic-bans for staging or remove any check from allowed-checks to keep it alert-only. The bundled config/grim/punishments.yml preserves the supplied groups and includes optional native commands for Reach and Hitboxes. The patched build does not execute those commands; the core sanctions are authoritative and must not run alongside native sanctions. Existing server configuration files are not automatically replaced by a JAR update.
 
 Grim uses its stable check key and TotemGuard its check name; experimental and TotemGuard heuristic/mod checks are excluded. The central bridge is for local single-server operation, not a verified Redis/proxy aggregation implementation. Console/Discord flag delivery is not enabled by this integration. Paper runtime, compatibility, permissions, false-positive scenarios, native packet processing and the upstream build must be verified before production. The transaction watchdog change is a mitigation, not proof that the pending-transaction cause is repaired.

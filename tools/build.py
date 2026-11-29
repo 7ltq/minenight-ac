@@ -189,12 +189,10 @@ def grim_overlay(folder: Path) -> None:
     replace(build, '    name = "GrimAC"', '    name = "MineNightGrim"')
     replace(build, '    author = "GrimAC"', '    author = "GrimAC contributors and MineNight"')
     command = folder / "common/src/main/resources/punishments/en.yml"
-    content = command.read_text(encoding="utf-8")
-    if "Punishments:" not in content:
+    if "Punishments:" not in command.read_text(encoding="utf-8"):
         raise RuntimeError("Grim config changed")
-    content = re.sub(r'(?m)^\s*- "(\d+:\d+) \[webhook\]"\s*\n', '\n', content)
-    content = re.sub(r'(?m)^\s*- "(\d+:\d+) \[proxy\]"\s*\n', '\n', content)
-    command.write_text(content, encoding="utf-8")
+    shutil.copyfile(ROOT / "config/grim/punishments.yml", command)
+
 
 def totem_overlay(folder: Path) -> None:
     totem_staff_bridge(folder)
